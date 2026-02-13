@@ -67,6 +67,10 @@ function formatComment(comment) {
     lines.push(`  ${location}`);
   }
 
+  if (comment.url) {
+    lines.push(`  ${colors.dim}${comment.url}${colors.reset}`);
+  }
+
   lines.push(`  ${colors.dim}${truncate(comment.body, 100)}${colors.reset}`);
 
   if (comment.replies.length > 0) {
